@@ -1,25 +1,38 @@
-import logo from './logo.svg';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+
 import './App.css';
 
-function App() {
+
+import Header from './components/Header'
+import ProductCard from './components/ProductCard'
+import Footer from './components/Footer'
+
+const App = () =>{
+  const [productsList, setProductsList] = useState([])
+
+  useEffect(()=>{
+    const fetchProductsList = async () =>{
+      try {
+        const response = await axios.get('https://fakestoreapi.com/products')
+        setProductsList(response.data)
+        console.log(response.data)
+      } catch (error){
+        console.log(`Error fetching products: ${error.message}`)
+      }
+    }
+
+    fetchProductsList()
+  },[])
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className='app-main-container'>
+      <Header/>
+      <ProductCard products={productsList} />
+      <Footer />
     </div>
-  );
+  )
+  
 }
 
 export default App;
