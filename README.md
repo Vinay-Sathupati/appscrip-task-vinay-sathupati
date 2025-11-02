@@ -37,6 +37,12 @@ I’ve kept the folder structure simple and clean for better readability and sca
 
 ---
 
+## 🌐 Live Demo
+
+[✅ View the app live here](https://transcendent-mooncake-75ddc7.netlify.app/)
+
+---
+
 ## 🚦 Getting Started
 
 ### 1️⃣ Clone the Repository  
